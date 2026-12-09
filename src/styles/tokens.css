@@ -1,0 +1,128 @@
+/* ══════════════════════════════════════════════════════════════
+   LexNLand Lawyer Panel — design tokens
+
+   The palette is NOT invented here. It's lifted from the Flutter app's
+   lib/customer/theme/app_theme.dart so the panel reads as the same product:
+     primary  #AA3D67   primary700 #722545   primary100 #F6E8EE
+     bg       #FAF6F8   border     #EAD9E1   textMuted  #6B6B6B
+   One colour is new — brass — because money needed a voice that wasn't the
+   brand colour, and SaaS green would have been a default rather than a choice.
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Brand — from app_theme.dart */
+  --maroon: #aa3d67;
+  --maroon-mid: #c1577f;
+  --maroon-deep: #722545;
+  --maroon-wash: #f6e8ee;
+
+  /* Surfaces */
+  --paper: #faf6f8;
+  --card: #ffffff;
+  --rule: #ead9e1;
+  --rule-soft: #f2e6ec;
+
+  /* Ink */
+  --ink: #1a1a1a;
+  --muted: #6b6b6b;
+  --faint: #b0b0b0;
+
+  /* Money. Brass, not green — a seal, not a stock ticker. */
+  --brass: #b8863b;
+  --brass-wash: #faf3e6;
+
+  /* State */
+  --urgent: #c62828;
+  --urgent-wash: #ffebee;
+  --good: #2e7d32;
+  --good-wash: #e8f5e9;
+
+  /* Type */
+  --display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  --rail-w: 232px;
+
+  --shadow-sm: 0 1px 2px rgba(114, 37, 69, 0.06);
+  --shadow-md: 0 4px 16px rgba(114, 37, 69, 0.09);
+  --shadow-lg: 0 12px 40px rgba(114, 37, 69, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+a {
+  color: var(--maroon);
+}
+
+/* Docket numbers, money, countdowns — all data, all mono. */
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Quality floor: focus must always be visible. */
+:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
