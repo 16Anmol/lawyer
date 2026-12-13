@@ -1,7 +1,17 @@
 import { mockFetch } from "./mock";
 
-const BASE = import.meta.env.VITE_API_BASE_URL || "/api";
+const BASE = (import.meta.env.VITE_API_BASE_URL || "/api").trim().replace(/\/+$/, "");
 const MOCK = import.meta.env.VITE_MOCK === "true";
+
+// Deployed builds must know the backend URL at BUILD time. If it's missing,
+// requests go to this site's own /api and Vercel answers with an HTML 404.
+if (import.meta.env.PROD && !import.meta.env.VITE_API_BASE_URL && !MOCK) {
+  console.error(
+    "[LexNLand] VITE_API_BASE_URL was not set when this build was made — " +
+      "set it in Vercel → Settings → Environment Variables, then Redeploy.",
+  );
+}
+console.info("[LexNLand] API base:", BASE);
 
 const TOKEN_KEY = "lawyer_token";
 
@@ -52,7 +62,11 @@ export async function api(path, opts = {}) {
   try {
     json = await res.json();
   } catch (_) {
-    throw new ApiError(`Unexpected response (${res.status})`, res.status);
+    // Non-JSON reply → usually the request hit the wrong server. Show where.
+    throw new ApiError(
+      `Unexpected response (${res.status}) from ${new URL(res.url || BASE + path, location.href).host}${path}`,
+      res.status,
+    );
   }
 
   if (!res.ok) {
