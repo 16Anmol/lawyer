@@ -8,18 +8,19 @@ export default function ForgotPassword() {
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [notRegistered, setNotRegistered] = useState(false);
 
   const submit = async (e) => {
     e.preventDefault();
     setErr("");
+    setNotRegistered(false);
     setBusy(true);
     try {
-      await Lawyers.forgotPassword(email);
-      // Always show the same confirmation — the API never reveals whether the
-      // email exists, and neither should the UI.
+      await Lawyers.forgotPassword(email.trim());
       setSent(true);
     } catch (e) {
-      setErr(e.message);
+      if (e.reason === "not_registered") setNotRegistered(true);
+      else setErr(e.message);
     } finally {
       setBusy(false);
     }
@@ -44,7 +45,7 @@ export default function ForgotPassword() {
             <>
               <h2>Check your email</h2>
               <p className="sub">
-                If that email is registered with us, a reset link is on its way.
+                We've sent a reset link to <strong>{email.trim()}</strong>.
                 The link is valid for one hour.
               </p>
               <div className="banner banner-warn" style={{ marginTop: 8 }}>
@@ -72,6 +73,14 @@ export default function ForgotPassword() {
                 Enter the email you registered with and we'll send you a reset link.
               </p>
 
+              {notRegistered && (
+                <div className="banner banner-bad">
+                  <strong>Account not registered</strong>
+                  No lawyer account exists with this email. Check the spelling, or{" "}
+                  <Link to="/register">create an account</Link>.
+                </div>
+              )}
+
               {err && (
                 <div className="banner banner-bad">
                   <strong>Something went wrong</strong>
@@ -87,7 +96,10 @@ export default function ForgotPassword() {
                     autoComplete="email"
                     required
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setNotRegistered(false);
+                    }}
                   />
                 </Field>
                 <button className="btn btn-primary btn-lg" disabled={busy}>
